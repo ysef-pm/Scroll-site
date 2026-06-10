@@ -144,6 +144,8 @@
   // INIT — after all frames loaded
   // =============================================
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function init() {
     initLenis();
     initHeroTransition();
@@ -153,6 +155,128 @@
     initMarquee();
     initDarkOverlay();
     positionSections();
+    initCursor();
+    initMagnetic();
+    initScrollProgress();
+    playHeroIntro();
+  }
+
+  // =============================================
+  // HERO INTRO — masked line reveal after loader
+  // =============================================
+
+  function playHeroIntro() {
+    const words = heroSection.querySelectorAll(".hero-heading .word");
+    const label = heroSection.querySelector(".section-label");
+    const tagline = heroSection.querySelector(".hero-tagline");
+    const buttons = heroSection.querySelectorAll(".hero-btn");
+    const indicator = heroSection.querySelector(".scroll-indicator");
+
+    if (reducedMotion) return;
+
+    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+    tl.from(label, { y: 20, opacity: 0, duration: 0.8 })
+      .from(words, {
+        yPercent: 110,
+        duration: 1.2,
+        stagger: 0.12,
+        ease: "power4.out",
+      }, "-=0.5")
+      .from(tagline, { y: 30, opacity: 0, duration: 1 }, "-=0.7")
+      .from(buttons, { y: 24, opacity: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
+      .from(indicator, { opacity: 0, duration: 0.8 }, "-=0.4");
+  }
+
+  // =============================================
+  // CUSTOM CURSOR — dot + trailing ring
+  // =============================================
+
+  function initCursor() {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) return;
+
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    if (!dot || !ring) return;
+
+    const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power2.out" });
+    const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power2.out" });
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3.out" });
+
+    let shown = false;
+
+    window.addEventListener("mousemove", (e) => {
+      if (!shown) {
+        gsap.set([dot, ring], { x: e.clientX, y: e.clientY });
+        gsap.to([dot, ring], { opacity: 1, duration: 0.3 });
+        shown = true;
+      }
+      dotX(e.clientX);
+      dotY(e.clientY);
+      ringX(e.clientX);
+      ringY(e.clientY);
+    });
+
+    document.addEventListener("mouseleave", () => {
+      gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
+      shown = false;
+    });
+
+    const interactive = "a, button, [data-magnetic]";
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest(interactive)) document.body.classList.add("cursor-hover");
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest(interactive)) document.body.classList.remove("cursor-hover");
+    });
+  }
+
+  // =============================================
+  // MAGNETIC BUTTONS
+  // =============================================
+
+  function initMagnetic() {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine || reducedMotion) return;
+
+    document.querySelectorAll("[data-magnetic]").forEach((el) => {
+      const strength = 0.25;
+      const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3.out", overwrite: false });
+      const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out", overwrite: false });
+
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const relX = e.clientX - rect.left - rect.width / 2;
+        const relY = e.clientY - rect.top - rect.height / 2;
+        xTo(relX * strength);
+        yTo(relY * strength);
+      });
+
+      el.addEventListener("mouseleave", () => {
+        xTo(0);
+        yTo(0);
+      });
+    });
+  }
+
+  // =============================================
+  // SCROLL PROGRESS BAR
+  // =============================================
+
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+    gsap.to(bar, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.3,
+      },
+    });
   }
 
   // =============================================
@@ -253,11 +377,15 @@
     const persist = section.dataset.persist === "true";
     const enter = parseFloat(section.dataset.enter) / 100;
     const leave = parseFloat(section.dataset.leave) / 100;
+    // Note: .cta-button is animated via its .cta-buttons container only —
+    // targeting the buttons directly leaves them stuck at opacity 0 because
+    // their CSS hover transition fights GSAP's inline opacity writes.
     const children = section.querySelectorAll(
-      ".section-label, .section-heading, .section-body, .section-note, .cta-button, .cta-buttons, .stat, .stats-grid"
+      ".section-label, .section-heading, .section-body, .section-note, .cta-buttons, .stat"
     );
 
     const tl = gsap.timeline({ paused: true });
+    section._tl = tl;
 
     switch (type) {
       case "fade-up":

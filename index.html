@@ -12,6 +12,16 @@
 </head>
 <body>
 
+  <!-- Custom cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Film grain -->
+  <div id="grain"></div>
+
   <!-- Loader -->
   <div id="loader">
     <div class="loader-inner">
@@ -27,7 +37,7 @@
       <a href="#" class="nav-logo">Youssef Hounat</a>
       <div class="nav-links">
         <a href="https://youssef-hounat.lovable.app/" target="_blank">Portfolio</a>
-        <a href="mailto:ysef95@gmail.com" class="nav-cta">Get in touch</a>
+        <a href="mailto:ysef95@gmail.com" class="nav-cta" data-magnetic>Get in touch</a>
       </div>
     </nav>
   </header>
@@ -37,11 +47,15 @@
     <div class="hero-content">
       <span class="section-label">Portfolio</span>
       <h1 class="hero-heading">
-        <span class="word">Product</span>
-        <span class="word">Leader</span>
-        <span class="word accent">& Builder</span>
+        <span class="word-mask"><span class="word">Product</span></span>
+        <span class="word-mask"><span class="word">Leader</span></span>
+        <span class="word-mask"><span class="word accent">& Builder</span></span>
       </h1>
       <p class="hero-tagline">I turn chaos into products people love &mdash; from EUR&nbsp;1m to EUR&nbsp;80m revenue, from 0 to 12-person teams, from ideas to shipped AI tools.</p>
+      <div class="hero-cta">
+        <a href="mailto:ysef95@gmail.com" class="hero-btn primary" data-magnetic>Get in Touch</a>
+        <a href="https://youssef-hounat.lovable.app/" target="_blank" rel="noopener" class="hero-btn secondary" data-magnetic>View Portfolio<span class="btn-arrow">&#8599;</span></a>
+      </div>
     </div>
     <div class="scroll-indicator">
       <span>Scroll</span>
@@ -142,8 +156,8 @@
         <h2 class="section-heading">Let's build something great</h2>
         <p class="section-body">I'm always interested in ambitious products, hard problems, and teams that care about craft.</p>
         <div class="cta-buttons">
-          <a href="https://youssef-hounat.lovable.app/" target="_blank" class="cta-button primary">View Full Portfolio</a>
-          <a href="mailto:ysef95@gmail.com" class="cta-button secondary">Get in Touch</a>
+          <a href="https://youssef-hounat.lovable.app/" target="_blank" rel="noopener" class="cta-button primary" data-magnetic>View Full Portfolio</a>
+          <a href="mailto:ysef95@gmail.com" class="cta-button secondary" data-magnetic>Get in Touch</a>
         </div>
       </div>
     </section>
