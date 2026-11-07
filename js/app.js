@@ -171,6 +171,7 @@
     const tagline = heroSection.querySelector(".hero-tagline");
     const buttons = heroSection.querySelectorAll(".hero-btn");
     const indicator = heroSection.querySelector(".scroll-indicator");
+    const proof = heroSection.querySelector(".social-proof");
 
     if (reducedMotion) return;
 
@@ -184,7 +185,8 @@
       }, "-=0.5")
       .from(tagline, { y: 30, opacity: 0, duration: 1 }, "-=0.7")
       .from(buttons, { y: 24, opacity: 0, duration: 0.8, stagger: 0.1 }, "-=0.7")
-      .from(indicator, { opacity: 0, duration: 0.8 }, "-=0.4");
+      .from(indicator, { opacity: 0, duration: 0.8 }, "-=0.4")
+      .from(proof, { y: 16, opacity: 0, duration: 0.9 }, "-=0.6");
   }
 
   // =============================================

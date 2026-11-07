@@ -980,16 +980,25 @@ body {
   grid-area: author;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
   margin-top: 2.5rem;
+  max-width: 900px;
 }
 
-.testimonial-author::before {
-  content: '';
-  width: 2.5rem;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.6;
+.author-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: grayscale(0.35) sepia(0.12);
+  box-shadow: 0 0 0 1px rgba(139, 115, 85, 0.25), 0 0 0 5px var(--bg), 0 0 0 6px rgba(139, 115, 85, 0.18);
+}
+
+.author-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
 .author-name {
@@ -1006,6 +1015,20 @@ body {
   font-size: 0.8rem;
   font-weight: 300;
   color: var(--text-muted);
+}
+
+.author-logo {
+  margin-left: auto;
+  width: auto;
+  opacity: 0.55;
+}
+
+.author-logo--inflo {
+  height: 22px;
+}
+
+.author-logo--altura {
+  height: 20px;
 }
 
 /* CTA */
@@ -1061,8 +1084,25 @@ body {
   }
 
   .testimonial-author {
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
+    gap: 0.9rem;
+  }
+
+  .author-photo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .author-name,
+  .author-role {
+    font-size: 0.72rem;
+  }
+
+  .author-logo--inflo {
+    height: 18px;
+  }
+
+  .author-logo--altura {
+    height: 16px;
   }
 
   .testimonials-cta {
@@ -1103,4 +1143,73 @@ body {
 
 .cta-testimonials-link:hover .btn-arrow {
   transform: translateX(4px);
+}
+
+/* ============================================
+   SOCIAL PROOF — hero logo strip
+   ============================================ */
+
+.social-proof {
+  position: absolute;
+  right: 8vw;
+  bottom: 3.1rem;
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  text-decoration: none;
+}
+
+.social-proof-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.social-proof-logos {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.proof-logo {
+  width: auto;
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.proof-logo--inflo {
+  height: 26px;
+}
+
+.proof-logo--altura {
+  height: 23px;
+}
+
+.social-proof:hover .proof-logo {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .social-proof {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-top: 3rem;
+  }
+
+  .social-proof-logos {
+    gap: 2rem;
+  }
+
+  .proof-logo--inflo {
+    height: 22px;
+  }
+
+  .proof-logo--altura {
+    height: 19px;
+  }
 }
